@@ -1,0 +1,14 @@
+{
+  "scopeName": "source.multifile",
+  "name": "MultiFile",
+  "patterns": [
+    {
+      "begin": "^----\\s.*\\s----$",
+      "beginCaptures": { "0": { "name": "keyword.divider" } },
+      "end": "(?=^----|\\z)",
+      "patterns": [
+        { "include": "source.js" }             
+      ]
+    }
+  ]
+}
