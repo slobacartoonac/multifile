@@ -1,41 +1,49 @@
-This is the README for extension "multifile".
-make mf file extention and use
-`---- {folder}/filename.ext ----` to edit multiple files in one go.
+# MultiFile Canvas – VS Code Extension
 
-
-## Features
-
-Supports:
-- load when name match
-- create on save
-- overide on save
-- rename to copy
-
-## Requirements
-
-None
-
-## Extension Settings
-
-None
-
-## Known Issues
-
-Can blow up your project so be carefull, use GIT
-Highlights can be wrong, works for JS and maybe other
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
+Work across multiple files in one view — no more endless tab switching.  
+MultiFile Canvas lets you create `.mf` files that merge multiple source files into a single editable view.  
 
 ---
 
-## Following extension guidelines
+## 🚀 How It Works
 
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
+1. **Create a MultiFile Canvas**  
+   - Make a new file with the `.mf` extension.  
+   - Example: `project.mf`  
 
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
+2. **Add File References**  
+   - Inside your `.mf` file, type:  
+     ```  
+     ---- main.js ----
+     ---- lib/utils.js ----
+     ---- index.js ----
+     ```  
+   - Each divider creates or loads that file under the merged view.  
 
-**Enjoy!**
+3. **Edit Seamlessly**  
+   - Edit directly inside the `.mf` file.  
+   - When you **save**, changes are written back to the original files.  
+
+4. **Stay in Sync**  
+   - If the original file changes, your `.mf` view updates automatically  
+     *(note: these updates aren’t saved until you save the `.mf` again)*.  
+
+5. **Rename with Control**  
+   - Renaming a file in the `.mf` creates a **copy**.  
+   - Renaming it to an **existing file** loads that file’s content.  
+
+---
+
+## Example Screenshot
+
+![MultiFile Canvas Demo](images/demo.webp)
+
+---
+
+## 📦 Installation
+
+1. Open **VS Code Extensions** panel.  
+2. Search for **“MultiFile Canvas”**.  
+3. Click **Install**.  
+
+---
