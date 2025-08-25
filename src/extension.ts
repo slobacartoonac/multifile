@@ -94,10 +94,9 @@ class EditorView{
   async loadEditor(editor: vscode.TextEditor){
 
     console.log("Load editor")
-    this.viewPath = editor.document.uri.path
 
-    const edit = await vscode.window.showTextDocument(vscode.Uri.file(this.viewPath))
-    this.content = edit.document.getText()
+
+    await this.loadContent(editor)
 
     const doc = editor.document;
     console.log(doc)
@@ -106,13 +105,23 @@ class EditorView{
         const relPath = getFileReference(line);
         //console.log(relPath||'x', line)
         if (!relPath) continue;
+        this.loadTarget(relPath)
+      }
+  }
+
+  async loadContent(editor: vscode.TextEditor){
+    this.viewPath = editor.document.uri.path
+    const edit = await vscode.window.showTextDocument(vscode.Uri.file(this.viewPath))
+    this.content = edit.document.getText()
+  }
+
+  loadTarget(relPath: string){
         console.log("Use real path", relPath)
         if(!this.docViews.has(relPath)){
           this.docViews.set(relPath, new DocView(relPath, this))
         }
         const docView = this.docViews.get(relPath)
         docView?.subscribe()
-      }
   }
 
   async update() {
@@ -140,7 +149,8 @@ class EditorView{
 }
 
 export function activate(context: vscode.ExtensionContext) {
-  const views = new Map();
+  
+  const views = new Map() as Map<string, EditorView>;
 
     vscode.workspace.textDocuments.forEach(doc => {
     if (doc.uri.scheme === "file") {
@@ -163,7 +173,7 @@ export function activate(context: vscode.ExtensionContext) {
     if (!views.has(doc.uri.fsPath)) {
       views.set(doc.uri.fsPath, new EditorView(doc.uri.fsPath));
     }
-    views.get(doc.uri.fsPath).loadEditor(editor)
+    views.get(doc.uri.fsPath)?.loadEditor(editor)
   };
 
   // Listen for typing new dividers
@@ -180,12 +190,22 @@ export function activate(context: vscode.ExtensionContext) {
     const persistantEditor = await vscode.window.showTextDocument(editor.document, { preview: false });
 
     for (const change of event.contentChanges) {
-      if(change.range.start.line !== change.range.end.line) continue
-      const lines = textLines.slice(change.range.start.line, change.range.end.line + 1);
-      for(let ord in lines){
+      const linesToAdd = change.text.split(/\r?\n/).length
+      const lines = textLines.slice(change.range.start.line, change.range.start.line + linesToAdd);
+      for(let ordS in lines){
+        let ord = parseInt(ordS)
         const line = lines[ord]
+        const nextLine = lines[ord+1]
         const idx = change.range.start.line + ord;
-        console.log(`Processing line ${idx}: "${line}"`);
+        console.log(`Processing line ${idx}: "${line}" "${nextLine}"`);
+
+        if(nextLine !== undefined){
+          if(!getFileReference(nextLine.slice(0, -1))){
+            console.log("skipping content", line)
+            continue
+          }
+        }
+
         const relPath = getFileReference(line.slice(0, -1))
         if (!relPath) continue;
         const fullPath = path.join(vscode.workspace.rootPath || '', relPath);
@@ -196,8 +216,9 @@ export function activate(context: vscode.ExtensionContext) {
           if (!views.has(editor.document.uri.fsPath)) {
             views.set(editor.document.uri.fsPath, new EditorView(editor.document.uri.fsPath));
           }
-          
-          views.get(editor.document.uri.fsPath).loadEditor(persistantEditor)
+          let view = views.get(editor.document.uri.fsPath)
+          view?.loadContent(persistantEditor)
+          view?.loadTarget(relPath)
 
         } else {
           console.log('  File does not exist, skipping insertion.');
