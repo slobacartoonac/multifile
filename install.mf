@@ -1,11 +1,15 @@
 ---- package.json ----
 {
   "publisher": "slobacartoonac",
-  "name": "multifile",
-  "displayName": "Mlti File",
+  "name": "multifilecanvas",
+  "displayName": "MultiFile Canvas",
   "description": "Edit multiple files in one canvas with dividers",
-  "version": "0.0.3",
+  "version": "0.1.1",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/slobacartoonac/multifile.git"
+  },
   "engines": {
     "vscode": "^1.103.0"
   },
@@ -61,47 +65,31 @@
 }
 
 ---- README.md ----
-This is the README for extension "multifile".
-make mf file extention and use
-`---- {folder}/filename.ext ----` to edit multiple files in one go.
+# MultiFile Canvas – VS Code Extension  
 
+Ever lost your flow because you had to jump between 5 tiny files?  
+**MultiFile Canvas** lets you edit multiple files in one seamless view.  
 
-## Features
-
-Supports:
-- load when name match
-- create on save
-- overide on save
-- rename to copy
-
-## Requirements
-
-None
-
-## Extension Settings
-
-None
-
-## Known Issues
-
-Can blow up your project so be carefull, use GIT
-Highlights can be wrong, works for JS and maybe other
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
+✅ No endless tab switching  
+✅ Works with configs, snippets, and utilities  
+✅ Feels like editing a single file — no new UI to learn  
 
 ---
 
-## Following extension guidelines
+## ⚡ Quick What & Why  
+**What:** Edit multiple files in one continuous view.  
+**Why:** Keep focus and stay productive — no more juggling tabs.  
 
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
+---
 
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
+## 📝 Brief Overview  
+MultiFile Canvas introduces a special `.mf` file format. Inside it, you can reference multiple files with simple dividers:  
 
-**Enjoy!**
+
+2. **Add File References**  
+   - Inside your `{example}.mf` file, type:  
+     ```  
+     
 ---- LICENSE.md ----
 MIT License
 

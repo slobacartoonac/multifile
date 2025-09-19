@@ -3,7 +3,7 @@
   "name": "multifilecanvas",
   "displayName": "MultiFile Canvas",
   "description": "Edit multiple files in one canvas with dividers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "repository": {
     "type": "git",

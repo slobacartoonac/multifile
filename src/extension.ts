@@ -230,12 +230,12 @@ export function activate(context: vscode.ExtensionContext) {
   // Save → sync canvas sections to files
   vscode.workspace.onDidSaveTextDocument(async (doc) => {
     if (doc.languageId !== 'multifile') return;
-    await syncToFiles(doc.getText());
+    await syncToFiles(doc.getText(), views, doc);
   });
 }
 
 // Parse canvas text and write sections to files
-async function syncToFiles(text: string) {
+async function syncToFiles(text: string, views: Map<string, EditorView>, document) {
   const sections = text.split(/---- (.+) ----\n/g).filter(Boolean);
 
   for (let i = 0; i < sections.length; i += 2) {
@@ -243,15 +243,30 @@ async function syncToFiles(text: string) {
     const content = (sections[i + 1] ?? "").replace(/(\r?\n)$/, "");
     
     const fullPath = path.join(vscode.workspace.rootPath || '', relPath);
-
-    try {
+    let register = false
+    if(!fs.existsSync(fullPath)){
+      register = true
       fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+    }
+    try {
+      
       await vscode.workspace.fs.writeFile(
         vscode.Uri.file(fullPath),
         Buffer.from(content, 'utf8')
       );
     } catch (e) {
       console.error('Failed to write file', fullPath, e);
+    }
+    if(register){
+      console.log("new editor file register")
+      const persistantEditor = await vscode.window.showTextDocument(document, { preview: false });
+      const editorPath = document.uri.fsPath
+      if (!views.has(editorPath)) {
+        views.set(editorPath, new EditorView(editorPath));
+      }
+      let view = views.get(editorPath)
+      view?.loadContent(persistantEditor)
+      view?.loadTarget(relPath)
     }
   }
 }
